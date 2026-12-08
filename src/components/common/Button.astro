@@ -1,0 +1,48 @@
+---
+import type { Polymorphic } from "astro/types";
+import { tv } from "tailwind-variants";
+
+type Props<Tag extends "button" | "a" = "button"> = Polymorphic<{
+  as: Tag;
+  color?: "primary" | "secondary";
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}>;
+
+const {
+  as: Tag = "button",
+  type = Tag === "button" ? "button" : null,
+  color = "primary",
+  size = "md",
+  class: className,
+  ...props
+} = Astro.props;
+
+const style = tv({
+  base: "grid cursor-pointer place-content-center rounded-full px-6 transition-opacity duration-300 hover:opacity-70",
+  variants: {
+    color: {
+      primary: "bg-accent text-on-accent",
+      secondary: "border border-outline text-on-surface",
+    },
+    size: {
+      sm: "h-9",
+      md: "h-12",
+      lg: "h-15",
+    },
+  },
+  defaultVariants: {
+    color: "primary",
+    size: "md",
+  },
+});
+---
+
+<Tag
+  data-slot="button"
+  type={type}
+  class={style({ color, size, class: className })}
+  {...props}
+>
+  <slot />
+</Tag>

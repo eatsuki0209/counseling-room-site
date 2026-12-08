@@ -1,0 +1,32 @@
+---
+const concerns = [
+  "福祉事業所が多くて選べない",
+  "自分に何が合うのだろう",
+  "どうやって進めたらよいのか",
+];
+
+const answer = "かくかくしかじかで相談できます。";
+---
+
+<div
+  data-slot="worries-text"
+  class="relative -z-1 grid gap-[clamp(0.75rem,2vh,1.5rem)] py-[clamp(1rem,2.5vh,2rem)] text-center whitespace-nowrap lg:gap-6 lg:py-8 lg:text-start"
+>
+  <div
+    data-slot="worries-text-bg"
+    class="absolute top-0 right-[-100vw] bottom-0 left-[-100vw] -z-1 bg-surface-orange"
+  >
+  </div>
+
+  <ul data-slot="worries-text-concerns">
+    {
+      concerns.map((concern) => (
+        <li data-slot="worries-text-concern">
+          <q class="[quotes:'『'_'』']">{concern}</q>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p data-slot="worries-text-answer">{answer}</p>
+</div>

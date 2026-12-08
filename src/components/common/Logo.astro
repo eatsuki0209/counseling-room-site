@@ -1,0 +1,15 @@
+---
+const pathname = Astro.url.pathname;
+const href = "/";
+const isHomePage = pathname === href;
+const Tag = isHomePage ? "h1" : "div";
+---
+
+<Tag
+  data-slot="logo"
+  class="font-iroha-mochi text-[2rem] leading-none font-bold"
+>
+  <a href={href} class="[&>span]:inline-block">
+    <span>かくかく</span><span>しかじか</span>
+  </a>
+</Tag>

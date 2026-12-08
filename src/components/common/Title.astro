@@ -1,0 +1,19 @@
+---
+import { cn } from "cn";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<h2
+  data-slot="section-title"
+  class={cn(
+    "mb-16 text-center text-[2rem] font-normal [&>span]:inline-block",
+    className,
+  )}
+>
+  <slot />
+</h2>

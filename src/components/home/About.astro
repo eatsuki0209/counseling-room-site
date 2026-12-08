@@ -1,0 +1,210 @@
+---
+import { Image } from "astro:assets";
+
+import Container from "@/components/common/Container.astro";
+import Title from "@/components/common/Title.astro";
+
+import section1Image3 from "@/assets/images/制度・サービスについて.jpg";
+import section1Image2 from "@/assets/images/学校・進路について.jpg";
+import section1Image1 from "@/assets/images/毎日の生活について.jpg";
+
+import section2Image2 from "@/assets/images/サービスの計画づくり.jpg";
+import section2Image1 from "@/assets/images/困りごとの相談.jpg";
+import section2Image3 from "@/assets/images/定期的な振り返り.jpg";
+
+interface Subsection {
+  title: string;
+  description: string;
+  items: Item[];
+}
+
+interface Item {
+  image: ImageMetadata;
+  title: string;
+  description: string;
+}
+
+const subsections: Subsection[] = [
+  {
+    title: "基本相談支援",
+    description:
+      "生活や学校、進路、人との関わり、福祉サービスなど、困りごとがはっきり決まっていない段階から相談できます。お話を伺いながら必要な情報を整理し、利用できる制度や適切な相談先をご案内します。",
+    items: [
+      {
+        image: section1Image1,
+        title: "毎日の生活について",
+        description:
+          "生活リズム、家族や友人との関わり、外出やお金の管理など、日々の暮らしの中で気になっていることを伺います。すぐに答えを決めず、今できることから一緒に整理します。",
+      },
+      {
+        image: section1Image2,
+        title: "学校・進路について",
+        description:
+          "大学生活での過ごし方、学修上の困りごと、休学や復学、卒業後の進路などについて相談できます。必要に応じて、学内外の支援機関や利用できるサービスをご紹介します。",
+      },
+      {
+        image: section1Image3,
+        title: "制度・サービスについて",
+        description:
+          "障害福祉サービスや相談窓口について、「何が使えるのか」「どこに相談すればよいのか」を分かりやすく整理します。申請や利用に必要な手続きにつきましても一緒に確認します。",
+      },
+    ],
+  },
+  {
+    title: "計画相談支援",
+    description:
+      "障害福祉サービスを利用する際に必要となる「サービス等利用計画」を、ご本人の希望や生活状況に合わせて作成します。どのような支援が必要かを一緒に整理していきます。",
+    items: [
+      {
+        image: section2Image1,
+        title: "困りごとの相談",
+        description:
+          "学校での過ごし方、日常生活で困っていること、これから実現したい暮らしなどを丁寧に伺います。話がまだまとまっていなくても、相談員と一緒に整理することができますのでご安心ください。",
+      },
+      {
+        image: section2Image2,
+        title: "サービスの計画づくり",
+        description:
+          "伺った内容をもとに、必要な支援や利用するサービス、これからの目標を「サービス等利用計画案」にまとめます。ご希望を確認しながら、関係機関との調整や利用開始までの手続きを支えます。",
+      },
+      {
+        image: section2Image3,
+        title: "定期的な振り返り",
+        description:
+          "サービスの利用開始後は、生活や学校の状況、受けている支援が合っているかを定期的に確認します。変化や新しい希望があるときは、関係者と相談しながら計画の見直しを行います。",
+      },
+    ],
+  },
+];
+---
+
+<section data-slot="about" class="py-16">
+  <Container>
+    <header data-slot="about-header" class="mb-6 flex flex-col items-center">
+      <Title class="mb-0">相談室とは？</Title>
+
+      <div class="m-4 h-1 w-20 bg-accent"></div>
+
+      <p class="text-center text-xl font-bold">
+        <span
+          data-slot="about-subtitle"
+          class="bg-linear-to-t from-surface-orange from-[0.4em] to-transparent to-[0.4em] bg-no-repeat py-[0.15em]"
+        >
+          サービスの利用を考えている方の相談窓口です。
+        </span>
+      </p>
+    </header>
+
+    <p class="mb-8 text-center font-bold">
+      障害福祉サービスを初めて調べる方も、今の利用方法を見直したい方も、ご本人の希望を大切にしながら一緒に状況を整理します。まずはお気兼ねなくご相談ください。
+    </p>
+  </Container>
+
+  <Container width="lg">
+    <hr class="h-px border-0 bg-outline-variant" />
+
+    {
+      subsections.map(({ title, description, items }) => (
+        <section data-slot="about-subsection" class="py-12">
+          <header data-slot="about-subsection-header">
+            <h3 class="mb-4 text-center text-[1.75rem] font-bold">{title}</h3>
+
+            <p class="mb-16 text-center text-on-surface-variant">
+              {description}
+            </p>
+          </header>
+
+          <ol
+            data-slot="about-subsection-items"
+            class="flex list-none flex-col gap-16 [counter-reset:about-item-counter] md:flex-row md:gap-6"
+          >
+            {items.map(({ image, title, description }) => (
+              <li
+                data-slot="about-subsection-item"
+                class="group flex flex-col items-center gap-5 [counter-increment:about-item-counter] xs:max-md:flex-row xs:max-md:gap-8"
+              >
+                <div data-slot="about-subsection-item-image">
+                  <Image
+                    src={image}
+                    alt=""
+                    class="aspect-square w-full max-w-48 rounded-full object-cover shadow-[-0.75rem_-0.75rem] group-nth-1:shadow-about-image-1 group-nth-2:shadow-about-image-2 group-nth-3:shadow-about-image-3"
+                  />
+                </div>
+
+                <div
+                  data-slot="about-subsection-item-text"
+                  class="flex flex-1 flex-col gap-2"
+                >
+                  <div class="ms-[0.25em] block text-center font-[Georgia,serif] text-xs font-bold tracking-[0.25em] text-on-surface-variant before:content-[counter(about-item-counter,decimal-leading-zero)]" />
+
+                  <h4 class="text-center text-xl font-bold">{title}</h4>
+
+                  <p class="text-on-surface-variant">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </Container>
+</section>
+
+<script>
+  import { gsap } from "@/utils/gsap-config";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  //
+  // subtitle
+  //
+
+  const subtitle = document.querySelector<HTMLSpanElement>(
+    '[data-slot="about-subtitle"]',
+  );
+
+  gsap.set(subtitle, {
+    backgroundSize: "0% 100%",
+  });
+
+  gsap.to(subtitle, {
+    backgroundSize: "100% 100%",
+    scrollTrigger: {
+      trigger: subtitle,
+      start: "top 70%",
+      toggleActions: "play reverse play reverse",
+    },
+  });
+
+  //
+  // fade elements
+  //
+
+  const fadeElements = document.querySelectorAll<HTMLElement | HTMLLIElement>(
+    '[data-slot="about-subsection-header"], [data-slot="about-subsection-item"]',
+  );
+
+  gsap.set(fadeElements, {
+    autoAlpha: 0,
+    y: 32,
+  });
+
+  ScrollTrigger.batch(fadeElements, {
+    start: "top 70%",
+    onEnter: (batch) => {
+      gsap.to(batch, {
+        autoAlpha: 1,
+        y: 0,
+        overwrite: true,
+      });
+    },
+    onLeaveBack: (batch) => {
+      gsap.to(batch, {
+        autoAlpha: 0,
+        y: 32,
+        overwrite: true,
+      });
+    },
+  });
+</script>

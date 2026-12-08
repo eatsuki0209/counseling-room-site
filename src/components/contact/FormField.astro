@@ -1,0 +1,90 @@
+---
+import { cn } from "cn";
+
+interface Props {
+  type?: "text" | "email" | "tel" | "checkbox";
+  autocomplete?: "name" | "email" | "tel";
+  id: string;
+  required?: boolean;
+}
+
+const { type, autocomplete, id, required = false } = Astro.props;
+
+const InputTag = type ? "input" : "textarea";
+const isCheckbox = type === "checkbox";
+---
+
+<div data-slot="form-field" class="group flex flex-col gap-1">
+  <label
+    for={id}
+    class={cn(
+      "flex gap-1",
+      isCheckbox ? "flex-row-reverse items-center justify-end" : "flex-col",
+    )}
+  >
+    <div data-slot="form-field-label" class="flex gap-1">
+      <span class={cn(!isCheckbox && "font-medium")}>
+        <slot />
+      </span>
+
+      {
+        required && (
+          <span aria-hidden="true" class="text-error select-none">
+            *
+          </span>
+        )
+      }
+    </div>
+
+    <InputTag
+      data-slot="form-field-input"
+      type={type}
+      autocomplete={autocomplete}
+      pattern={type === "tel" ? "[\\d\\-]*" : undefined}
+      rows={type ? undefined : 10}
+      name={id}
+      id={id}
+      required={required}
+      class={cn(
+        isCheckbox
+          ? "size-4"
+          : "rounded-lg border border-gray-600 p-2 outline-on-accent user-invalid:border-error user-invalid:outline-error",
+      )}
+    />
+  </label>
+
+  <p
+    data-slot="form-field-message"
+    aria-live="polite"
+    class="invisible min-h-lh text-sm text-error group-has-user-invalid:visible"
+  >
+  </p>
+</div>
+
+<script>
+  const fields = document.querySelectorAll<HTMLDivElement>(
+    '[data-slot="form-field"]',
+  );
+  fields.forEach((field) => {
+    const input = field.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+      "input, textarea",
+    );
+    const message = field.querySelector<HTMLParagraphElement>(
+      '[data-slot="form-field-message"]',
+    );
+
+    if (!input || !message) return;
+
+    const updateMessage = () => {
+      message.textContent = input.validationMessage;
+    };
+
+    input.addEventListener("input", updateMessage);
+    input.addEventListener("blur", updateMessage);
+    input.addEventListener("invalid", (e) => {
+      // ブラウザデフォルトの吹き出しポップアップを打ち消す
+      e.preventDefault();
+      updateMessage();
+    });
+  });
+</script>

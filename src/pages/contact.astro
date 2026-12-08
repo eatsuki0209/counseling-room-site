@@ -1,0 +1,89 @@
+---
+import Button from "@/components/common/Button.astro";
+import Container from "@/components/common/Container.astro";
+import FormField from "@/components/contact/FormField.astro";
+import PolicyButton from "@/components/contact/PolicyButton.astro";
+import PolicyDialog from "@/components/contact/PolicyDialog.astro";
+import Layout from "@/layouts/Layout.astro";
+
+const title = "お問い合わせ";
+const description =
+  "障害福祉サービスのご利用や申請に関するご相談・お問い合わせを受け付けております。";
+const action = "https://ssgform.com/s/AM9OXXd9Pesy";
+---
+
+<Layout title={title} description={description}>
+  <div class="flex flex-col gap-20 py-16">
+    <Container>
+      <hgroup class="flex flex-col gap-8">
+        <h1 class="text-4xl font-medium md:text-5xl">{title}</h1>
+
+        <p>
+          障害福祉サービスのご利用や申請に関するご相談・お問い合わせを受け付けております。以下のフォームに必要な情報をご入力のうえ、「送信する」ボタンをクリックしてください。
+        </p>
+      </hgroup>
+    </Container>
+
+    <Container width="xs">
+      <form
+        data-slot="form"
+        action={action}
+        method="post"
+        class="flex flex-col gap-6"
+      >
+        <p>
+          <small class="text-base">
+            <span class="text-error">*</span> の付いている項目は必須項目です。
+          </small>
+        </p>
+
+        <FormField type="text" autocomplete="name" id="name" required>
+          お名前
+        </FormField>
+
+        <FormField type="email" autocomplete="email" id="email" required>
+          メールアドレス
+        </FormField>
+
+        <FormField type="tel" autocomplete="tel" id="tel">電話番号</FormField>
+
+        <FormField id="message" required>お問い合わせ内容</FormField>
+
+        <FormField type="checkbox" id="privacy-policy-agreement" required>
+          <PolicyButton />に同意する
+        </FormField>
+
+        <PolicyDialog />
+
+        <Button data-slot="submit-button" type="submit" size="lg">
+          送信する
+        </Button>
+      </form>
+    </Container>
+  </div>
+</Layout>
+
+<script>
+  const submitButton = document.querySelector<HTMLButtonElement>(
+    '[data-slot="submit-button"]',
+  );
+  const form = document.querySelector<HTMLFormElement>('[data-slot="form"]');
+
+  submitButton?.addEventListener("click", (e) => {
+    if (form?.checkValidity()) {
+      return;
+    }
+
+    // 最初に見つかったエラー要素を取得
+    const firstInvalid = form?.querySelector<
+      HTMLInputElement | HTMLTextAreaElement
+    >("input:invalid, textarea:invalid");
+
+    // 送信時にエラーがある最初の要素へスクロール・フォーカスする
+    firstInvalid?.focus({ preventScroll: true });
+    firstInvalid?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+  });
+</script>

@@ -1,0 +1,61 @@
+---
+import Container from "@/components/common/Container.astro";
+import Title from "@/components/common/Title.astro";
+---
+
+{/* -my-px と py-px で上下にできる僅かな隙間を回避 */}
+<section data-slot="access" class="-my-px bg-surface-gray py-px">
+  <Container>
+    <div data-slot="access-box" class="rounded-4xl bg-surface-orange px-4 py-8">
+      <Title class="mb-8">アクセス</Title>
+
+      <div class="mx-auto grid max-w-160 gap-4">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d364.30302330463127!2d141.35441693262663!3d43.07457665093099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0b290df6b39bf7%3A0xf63f930121ad5975!2z44CSMDY1LTAwMTEg5YyX5rW36YGT5pyt5bmM5biC5p2x5Yy65YyX77yR77yR5p2h5p2x77yR5LiB55uu77yR4oiS77yU77yQIFNBS1VSQSBOMTE!5e0!3m2!1sja!2sjp!4v1775797177344!5m2!1sja!2sjp"
+          width="600"
+          height="450"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="w-full"
+        >
+        </iframe>
+
+        <address class="not-italic">
+          <dl class="flex flex-wrap gap-x-4 gap-y-1">
+            <dt>住所</dt>
+
+            <dd class="[&>span]:inline-block">
+              <span>北海道札幌市北11条東1丁目1-40</span>
+              <span>SAKURA-N11</span>
+            </dd>
+          </dl>
+        </address>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { gsap } from "@/utils/gsap-config";
+
+  const box = document.querySelector<HTMLDivElement>(
+    '[data-slot="access-box"]',
+  );
+
+  gsap.set(box, {
+    autoAlpha: 0,
+    y: 32,
+  });
+
+  gsap.to(box, {
+    autoAlpha: 1,
+    y: 0,
+    scrollTrigger: {
+      trigger: box,
+      start: "top 70%",
+      toggleActions: "play reverse play reverse",
+    },
+  });
+</script>

@@ -1,0 +1,152 @@
+---
+import { cn } from "cn";
+
+import Container from "@/components/common/Container.astro";
+import Title from "@/components/common/Title.astro";
+import WorriesImage from "@/components/home/WorriesImage.astro";
+import WorriesText from "@/components/home/WorriesText.astro";
+---
+
+<section data-slot="worries" class="overflow-hidden pt-32">
+  <Container width="xl">
+    <Title class="text-[1.75rem] font-medium">
+      <span>こんな思い</span><span>抱えていませんか？</span>
+    </Title>
+
+    <div
+      data-slot="worries-body"
+      class={cn(
+        "grid grid-rows-[1fr_auto] justify-items-center",
+        "lg:flex lg:flex-wrap lg:items-end lg:justify-center lg:gap-4",
+      )}
+    >
+      <WorriesImage />
+
+      <WorriesText />
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { gsap } from "@/utils/gsap-config";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { SplitText } from "gsap/SplitText";
+
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  const body = document.querySelector('[data-slot="worries-body"]');
+
+  const tl = gsap.timeline({
+    defaults: {
+      duration: 4,
+      // delay: 0,
+      ease: "power4.out",
+    },
+    scrollTrigger: {
+      trigger: body,
+      pin: true,
+      start: "bottom bottom",
+      end: "+=1400",
+      scrub: 1,
+      invalidateOnRefresh: true,
+      // once: true,
+      // toggleActions: "play none none none",
+      snap: {
+        snapTo: "labelsDirectional",
+        // duration: 0.15,
+        // delay: 0.01,
+        // ease: "power4.out",
+        // ease: "none",
+        inertia: false,
+      },
+    },
+  });
+
+  //
+  // image
+  //
+
+  tl.addLabel("worries-image-start");
+
+  const thoughts = document.querySelectorAll<HTMLLIElement>(
+    '[data-slot="worries-image-thought"]',
+  );
+  const maxThoughtIndex = thoughts.length - 1;
+
+  thoughts.forEach((thought, index) => {
+    const bubbles = thought.querySelectorAll<HTMLDivElement>(
+      '[data-slot="worries-image-bubble"]',
+    );
+    const percent = (index / maxThoughtIndex) * 100;
+
+    gsap.set(bubbles, {
+      autoAlpha: 0,
+      scale: 0.8,
+      yPercent: 16,
+      transformOrigin: `${percent}% bottom`,
+    });
+
+    tl.to(bubbles, {
+      autoAlpha: 1,
+      scale: 1,
+      yPercent: 0,
+      stagger: 0.5,
+      // duration: 3,
+    });
+
+    tl.addLabel(`worries-image-thoughts-${index}`);
+  });
+
+  // tl.to({}, { duration: 1 });
+
+  // tl.addLabel("worries-image-end");
+
+  //
+  // text
+  //
+
+  // tl.addLabel("worries-text-start");
+
+  const concerns = document.querySelectorAll<HTMLLIElement>(
+    '[data-slot="worries-text-concern"]',
+  );
+
+  concerns.forEach((concern, index) => {
+    gsap.set(concern, {
+      autoAlpha: 0,
+      x: -16,
+    });
+
+    tl.to(concern, {
+      autoAlpha: 1,
+      x: 0,
+      // duration: 4,
+    });
+
+    tl.addLabel(`worries-text-concern-${index}`);
+  });
+
+  const answer = document.querySelector<HTMLParagraphElement>(
+    '[data-slot="worries-text-answer"]',
+  );
+  const split = SplitText.create(answer, { type: "chars" });
+
+  gsap.set(split.chars, {
+    autoAlpha: 0,
+    y: -16,
+    stagger: 0,
+  });
+
+  tl.to(split.chars, {
+    autoAlpha: 1,
+    y: 0,
+    // duration: 4,
+    stagger: 0.05,
+  });
+
+  tl.addLabel("worries-text-answer");
+
+  tl.to({}, { duration: 1 });
+
+  tl.addLabel("worries-text-end");
+</script>

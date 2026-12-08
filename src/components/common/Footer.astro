@@ -1,0 +1,33 @@
+---
+import { cn } from "cn";
+
+import Container from "@/components/common/Container.astro";
+
+interface Props {
+  curved: boolean;
+}
+
+const { curved } = Astro.props;
+---
+
+<footer
+  data-slot="footer"
+  class={cn("bg-surface-gray py-12 text-center", curved && "curved pt-16")}
+>
+  <Container>
+    <p><small>&copy; かくかくしかじか</small></p>
+  </Container>
+</footer>
+
+<style>
+  .curved {
+    --curve: 4vw;
+    clip-path: shape(
+      from 0% var(--curve),
+      curve to 100% var(--curve) with 50% calc(var(--curve) * -1),
+      line to 100% 100%,
+      line to 0% 100%,
+      close
+    );
+  }
+</style>

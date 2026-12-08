@@ -1,0 +1,108 @@
+---
+import { cn } from "cn";
+
+import Container from "@/components/common/Container.astro";
+import Title from "@/components/common/Title.astro";
+
+const items = [
+  ["LINE、もしくは", "E-mailで問い合わせ"],
+  ["来所して相談"],
+  ["計画相談", "利用申し込み"],
+  ["役所に書類提出"],
+  ["利用決定"],
+];
+---
+
+<section data-slot="flow" class="bg-surface-gray pt-30 pb-40">
+  <Container>
+    <Title>ご利用の流れ</Title>
+
+    <ol
+      data-slot="flow-items"
+      class={cn(
+        "mx-auto mt-8 grid w-fit gap-(--gap) text-[1.5rem] [counter-reset:flow-counter] md:text-[2rem]",
+        "[--gap:2em] [--number-size:2em]",
+      )}
+    >
+      {
+        items.map((labels) => (
+          <li
+            data-slot="flow-item"
+            data-entered="false"
+            class="group relative flex items-center gap-4 [counter-increment:flow-counter]"
+          >
+            <div
+              data-slot="flow-line-top"
+              class="absolute bottom-1/2 left-[calc(var(--number-size)/2)] h-[calc(50%+var(--gap)/2)] w-px bg-outline group-first:hidden"
+            />
+
+            <div
+              data-slot="flow-line-bottom"
+              class="absolute top-1/2 left-[calc(var(--number-size)/2)] h-[calc(50%+var(--gap)/2)] w-px bg-outline group-last:hidden"
+            />
+
+            <div
+              data-slot="flow-number"
+              class="grid aspect-square size-(--number-size) place-items-center"
+            >
+              <div
+                class={cn(
+                  "z-2 box-border grid aspect-square size-full place-content-center rounded-full border border-outline bg-surface before:content-[counter(flow-counter)]",
+                  "transition-[width,height,font-size] duration-600 group-data-[entered=false]:size-2.5 group-data-[entered=false]:text-[size:0]",
+                )}
+              />
+            </div>
+
+            <div
+              data-slot="flow-label"
+              class="flex-1 transition-[translate,opacity] duration-600 group-data-[entered=false]:-translate-x-8 group-data-[entered=false]:opacity-0"
+            >
+              {labels.map((label) => (
+                <span class="inline-block">{label}</span>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Container>
+</section>
+
+<style>
+  section {
+    --curve: calc(4vw + 2rem);
+    clip-path: shape(
+      from 0% var(--curve),
+      curve to 100% var(--curve) with 50% calc(var(--curve) * -1),
+      line to 100% 100%,
+      line to 0% 100%,
+      close
+    );
+  }
+</style>
+
+<script>
+  import { gsap } from "@/utils/gsap-config";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  const items = document.querySelectorAll<HTMLLIElement>(
+    '[data-slot="flow-item"]',
+  );
+
+  ScrollTrigger.batch(items, {
+    interval: 0.6,
+    start: "top 80%",
+    onEnter: (elements) => {
+      gsap.set(elements, {
+        attr: { "data-entered": "true" },
+        overwrite: true,
+      });
+    },
+    onLeaveBack: (elements) => {
+      gsap.set(elements, {
+        attr: { "data-entered": "false" },
+        overwrite: true,
+      });
+    },
+  });
+</script>

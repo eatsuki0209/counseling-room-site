@@ -1,0 +1,22 @@
+---
+import Button from "@/components/common/Button.astro";
+
+const title = "個人情報の取り扱いについて";
+const description =
+  "お問い合わせフォームにご入力いただいた個人情報は、お問い合わせへの回答および必要なご連絡のために利用いたします。取得した個人情報は適切に管理し、ご本人の同意がある場合または法令に基づく場合を除き、第三者へ提供することはありません。";
+---
+
+<dialog
+  id="policy-dialog"
+  class="m-auto w-[calc(100%-theme(space.4)*2)] max-w-lg overscroll-contain rounded-4xl bg-surface p-8 text-on-surface backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-black/40 backdrop:backdrop-blur-xs"
+>
+  <div class="flex flex-col gap-4">
+    <h2 class="text-2xl font-medium">{title}</h2>
+
+    <p class="text-on-surface-variant">{description}</p>
+
+    <Button command="close" commandfor="policy-dialog" color="secondary">
+      閉じる
+    </Button>
+  </div>
+</dialog>

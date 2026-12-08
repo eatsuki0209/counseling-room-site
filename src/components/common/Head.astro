@@ -1,0 +1,49 @@
+---
+import { Font } from "astro:assets";
+
+import "@/styles/global.css";
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL("/ogp.png", Astro.url);
+
+const SITE_NAME = "相談室かくかくしかじか";
+const DEFAULT_DESCRIPTION =
+  "相談室かくかくしかじかは、『どの福祉サービスを使えばよいか分からない』そんなあなたをサポートしています。";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = DEFAULT_DESCRIPTION } = Astro.props;
+
+const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const ogTitle = title ? title : SITE_NAME;
+---
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- <link rel="icon" href="/favicon.ico" /> -->
+
+  <meta name="generator" content={Astro.generator} />
+
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+
+  <link rel="canonical" href={canonicalURL} />
+
+  <Font cssVariable="--font-noto-sans-jp" />
+  <Font cssVariable="--font-iroha-mochi" preload />
+
+  <!-- OGP -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={ogTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:image" content={ogImageURL} />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>

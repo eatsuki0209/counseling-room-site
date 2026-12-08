@@ -1,0 +1,64 @@
+---
+import ContactButton from "@/components/common/ContactButton.astro";
+import Container from "@/components/common/Container.astro";
+import Logo from "@/components/common/Logo.astro";
+---
+
+<header
+  data-slot="header"
+  data-scrolled="false"
+  data-hidden="false"
+  class="group sticky top-0 z-100 transition-transform duration-500 data-[hidden=true]:-translate-y-full"
+>
+  <div
+    data-slot="header-bg"
+    class="absolute inset-0 -z-1 border-b border-b-outline-variant bg-surface opacity-0 transition-opacity duration-500 group-data-[scrolled=true]:opacity-100"
+  >
+  </div>
+
+  <Container width="lg">
+    <div
+      class="grid min-h-20 grid-cols-[auto_auto] items-center justify-between gap-4 py-2"
+    >
+      <Logo />
+
+      <ContactButton />
+    </div>
+  </Container>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-slot="header"]');
+
+  if (!header) {
+    throw new Error('Header element with [data-slot="header"] not found.');
+  }
+
+  let lastScrollY = window.scrollY;
+  let ticking = false;
+
+  const updateHeader = () => {
+    const currentScrollY = Math.max(0, window.scrollY);
+    const headerHeight = header.offsetHeight;
+    const SCROLL_THRESHOLD = headerHeight / 2;
+
+    const isScrolled = currentScrollY > SCROLL_THRESHOLD;
+    const isHidden = currentScrollY > lastScrollY && isScrolled;
+
+    header.dataset.scrolled = String(isScrolled);
+    header.dataset.hidden = String(isHidden);
+
+    lastScrollY = currentScrollY;
+    ticking = false;
+  };
+
+  const handleScroll = () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateHeader);
+      ticking = true;
+    }
+  };
+
+  updateHeader();
+  window.addEventListener("scroll", handleScroll, { passive: true });
+</script>

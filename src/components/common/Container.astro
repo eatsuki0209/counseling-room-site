@@ -1,0 +1,31 @@
+---
+import { tv } from "tailwind-variants";
+
+interface Props {
+  width?: "xs" | "sm" | "md" | "lg" | "xl" | "full";
+  class?: string;
+}
+
+const { width = "md", class: className } = Astro.props;
+
+const style = tv({
+  base: "mx-auto box-content w-[calc(100%-theme(space.4)*2)] px-4",
+  variants: {
+    width: {
+      xs: "max-w-lg",
+      sm: "max-w-2xl",
+      md: "max-w-3xl",
+      lg: "max-w-4xl",
+      xl: "max-w-6xl",
+      full: "max-w-full",
+    },
+  },
+  defaultVariants: {
+    width: "md",
+  },
+});
+---
+
+<div class={style({ width, class: className })}>
+  <slot />
+</div>

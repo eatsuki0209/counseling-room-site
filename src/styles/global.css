@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #ffffff;
+  --color-surface-orange: #f9deaf;
+  --color-surface-gray: #ebebeb;
+
+  --color-on-surface: #3f3f3f;
+  --color-on-surface-variant: #5f5f5f;
+
+  --color-outline: #707070;
+  --color-outline-variant: #d8d4cc;
+
+  --color-accent: #fce484;
+  --color-on-accent: #746f7e;
+
+  --color-error: var(--color-red-600);
+
+  --color-about-image-1: #fff9ed;
+  --color-about-image-2: #f2f2f2;
+  --color-about-image-3: #fff5cf;
+}
+
+@theme {
+  --breakpoint-xs: 32rem;
+  --breakpoint-3xl: 120rem;
+}
+
+@font-face {
+  font-family: "Local Noto Sans JP";
+  src:
+    local("Noto Sans JP") /* Windows用 */,
+    local("Noto Sans CJK JP Regular") /* Android用 */;
+}
+
+@theme inline {
+  --font-sans: "Local Noto Sans JP", var(--font-noto-sans-jp), sans-serif;
+  --font-iroha-mochi: var(--font-iroha-mochi);
+}
+
+@theme {
+  --animate-float: float 2s ease-in-out infinite alternate;
+
+  @keyframes float {
+    to {
+      translate: 0 -0.5rem;
+    }
+  }
+}

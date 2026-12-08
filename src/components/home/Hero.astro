@@ -1,0 +1,50 @@
+---
+import { getImage, Image } from "astro:assets";
+import { cn } from "cn";
+
+import Container from "@/components/common/Container.astro";
+import Title from "@/components/common/Title.astro";
+
+import heroImage from "@/assets/images/hero.svg";
+
+// import bgImage from "@/assets/images/hero-bottom-bg.png";
+import bgImage from "@/assets/images/hero-bg-bottom.png";
+const optimizedBg = await getImage({ src: bgImage, format: "webp" });
+---
+
+<section
+  data-slot="hero"
+  style={`--bg-image: url(${optimizedBg.src})`}
+  class=""
+>
+  <Container>
+    <div
+      class={cn(
+        "grid place-items-center justify-center gap-y-8 py-12 pb-24",
+        "bg-(image:--bg-image) bg-size-[50%] bg-bottom-left bg-no-repeat", // bg-*
+        "md:grid-cols-[auto_auto] md:grid-rows-[auto_1fr] md:place-items-start md:justify-between md:gap-x-12 md:gap-y-8",
+        "md:bg-size-[40%] md:bg-position-[20%_bottom]", // md:bg-*
+      )}
+    >
+      <Title class="mb-0 md:text-start">
+        <span>1人で出来なくても</span>
+        <span>大丈夫</span>
+      </Title>
+
+      <div
+        class="w-full max-w-80 motion-safe:animate-float motion-safe:will-change-transform md:row-[span_2]"
+      >
+        <Image src={heroImage} alt="落ち込む男性" />
+      </div>
+
+      <p class="text-center leading-loose md:text-start [&>span]:block">
+        <span>相談室かくかくしかじかは、</span>
+        <q class="block [quotes:'『'_'』'] [&>span]:inline-block">
+          <span>どの福祉サービスを</span>
+          <span>使えばよいか分からない</span>
+        </q>
+        <span>そんなあなたをサポートしています。</span>
+      </p>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,13 @@
+---
+import { cn } from "cn";
+
+import Button from "@/components/common/Button.astro";
+
+const pathname = Astro.url.pathname;
+const href = "/contact";
+const isContactPage = pathname === href;
+---
+
+<Button as="a" href={href} size="sm" class={cn(isContactPage && "invisible")}>
+  相談する
+</Button>
