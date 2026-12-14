@@ -5,7 +5,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://kakushikajika.jp",
+  site: process.env.PUBLIC_SITE_URL,
+  base: process.env.PUBLIC_BASE_PATH,
   trailingSlash: "never",
   vite: {
     plugins: [tailwindcss()],

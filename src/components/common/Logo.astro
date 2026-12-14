@@ -1,6 +1,8 @@
 ---
+import { withBase } from "@/utils/url";
+
 const pathname = Astro.url.pathname;
-const href = "/";
+const href = withBase("/");
 const isHomePage = pathname === href;
 const Tag = isHomePage ? "h1" : "div";
 ---
@@ -10,6 +12,7 @@ const Tag = isHomePage ? "h1" : "div";
   class="font-iroha-mochi text-[2rem] leading-none font-bold"
 >
   <a href={href} class="[&>span]:inline-block">
-    <span>かくかく</span><span>しかじか</span>
+    <span>かくかく</span>
+    <span>しかじか</span>
   </a>
 </Tag>
