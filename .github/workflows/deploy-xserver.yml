@@ -1,0 +1,49 @@
+name: Deploy to Xserver
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/setup@v3
+        with:
+          require-lockfile: true
+
+      - name: Build for Xserver
+        env:
+          PUBLIC_SITE_URL: https://kakushikajika.jp
+          PUBLIC_BASE_PATH: /
+        run: pnpm build
+
+      - name: Setup SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Deploy to Xserver
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          REMOTE_DIR="/home/${SSH_USER}/kakushikajika.jp/public_html/"
+          rsync -avz --delete \
+            --exclude='.htaccess' \
+            --exclude='.user.ini' \
+            -e "ssh -i ~/.ssh/id_rsa -p $SSH_PORT" \
+            dist/ "${SSH_USER}@${SSH_HOST}:${REMOTE_DIR}"
