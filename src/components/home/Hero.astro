@@ -1,14 +1,14 @@
 ---
-import { getImage, Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { cn } from "cn";
 
 import Container from "@/components/common/Container.astro";
 import Title from "@/components/common/Title.astro";
 
-import heroImage from "@/assets/images/hero.svg";
-
 // import bgImage from "@/assets/images/hero-bottom-bg.png";
 import bgImage from "@/assets/images/hero-bg-bottom.png";
+import heroImage from "@/assets/images/hero.svg";
+
 const optimizedBg = await getImage({ src: bgImage, format: "webp" });
 ---
 

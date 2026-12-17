@@ -29,9 +29,10 @@ import WorriesText from "@/components/home/WorriesText.astro";
 </section>
 
 <script>
-  import { gsap } from "@/utils/gsap-config";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
   import { SplitText } from "gsap/SplitText";
+
+  import { gsap } from "@/utils/gsap-config";
 
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
