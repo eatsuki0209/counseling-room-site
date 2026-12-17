@@ -27,13 +27,11 @@ const isCheckbox = type === "checkbox";
         <slot />
       </span>
 
-      {
-        required && (
-          <span aria-hidden="true" class="text-error select-none">
-            *
-          </span>
-        )
-      }
+      {required && (
+        <span aria-hidden="true" class="text-error select-none">
+          *
+        </span>
+      )}
     </div>
 
     <InputTag
@@ -57,8 +55,7 @@ const isCheckbox = type === "checkbox";
     data-slot="form-field-message"
     aria-live="polite"
     class="invisible min-h-lh text-sm text-error group-has-user-invalid:visible"
-  >
-  </p>
+  ></p>
 </div>
 
 <script>

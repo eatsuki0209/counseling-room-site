@@ -110,37 +110,35 @@ const thoughts: Bubble[][] = [
     data-slot="worries-image-thoughts"
     class="grid grid-rows-3 justify-center self-stretch text-nowrap [text-orientation:upright] [writing-mode:vertical-rl]"
   >
-    {
-      thoughts.map((bubbles) => (
-        <li
-          data-slot="worries-image-thought"
-          class="flex flex-row-reverse items-center justify-between gap-[clamp(0.5rem,2.5vh,2rem)] first:translate-y-4 last:translate-y-4 md:first:translate-none md:last:translate-none"
-        >
-          {bubbles.map(({ width, height, path, className, label }) => (
-            <div
-              data-slot="worries-image-bubble"
-              class={cn("relative md:absolute", className)}
+    {thoughts.map((bubbles) => (
+      <li
+        data-slot="worries-image-thought"
+        class="flex flex-row-reverse items-center justify-between gap-[clamp(0.5rem,2.5vh,2rem)] first:translate-y-4 last:translate-y-4 md:first:translate-none md:last:translate-none"
+      >
+        {bubbles.map(({ width, height, path, className, label }) => (
+          <div
+            data-slot="worries-image-bubble"
+            class={cn("relative md:absolute", className)}
+          >
+            <svg
+              viewBox={`0 0 ${width} ${height}`}
+              width={width / 2}
+              height={height / 2}
+              preserveAspectRatio="none"
+              class="size-full not-only:absolute not-only:inset-0"
             >
-              <svg
-                viewBox={`0 0 ${width} ${height}`}
-                width={width / 2}
-                height={height / 2}
-                preserveAspectRatio="none"
-                class="size-full not-only:absolute not-only:inset-0"
-              >
-                <path
-                  fill="none"
-                  stroke="currentColor"
-                  vector-effect="non-scaling-stroke"
-                  d={path}
-                />
-              </svg>
+              <path
+                fill="none"
+                stroke="currentColor"
+                vector-effect="non-scaling-stroke"
+                d={path}
+              />
+            </svg>
 
-              {label && <span>{label}</span>}
-            </div>
-          ))}
-        </li>
-      ))
-    }
+            {label && <span>{label}</span>}
+          </div>
+        ))}
+      </li>
+    ))}
   </ul>
 </div>

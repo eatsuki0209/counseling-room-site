@@ -15,17 +15,14 @@ const answer = "かくかくしかじかで相談できます。";
   <div
     data-slot="worries-text-bg"
     class="absolute top-0 right-[-100vw] bottom-0 left-[-100vw] -z-1 bg-surface-orange"
-  >
-  </div>
+  ></div>
 
   <ul data-slot="worries-text-concerns">
-    {
-      concerns.map((concern) => (
-        <li data-slot="worries-text-concern">
-          <q class="[quotes:'『'_'』']">{concern}</q>
-        </li>
-      ))
-    }
+    {concerns.map((concern) => (
+      <li data-slot="worries-text-concern">
+        <q class="[quotes:'『'_'』']">{concern}</q>
+      </li>
+    ))}
   </ul>
 
   <p data-slot="worries-text-answer">{answer}</p>

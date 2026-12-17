@@ -103,50 +103,46 @@ const subsections: Subsection[] = [
   <Container width="lg">
     <hr class="h-px border-0 bg-outline-variant" />
 
-    {
-      subsections.map(({ title, description, items }) => (
-        <section data-slot="about-subsection" class="py-12">
-          <header data-slot="about-subsection-header">
-            <h3 class="mb-4 text-center text-[1.75rem] font-bold">{title}</h3>
+    {subsections.map(({ title, description, items }) => (
+      <section data-slot="about-subsection" class="py-12">
+        <header data-slot="about-subsection-header">
+          <h3 class="mb-4 text-center text-[1.75rem] font-bold">{title}</h3>
 
-            <p class="mb-16 text-center text-on-surface-variant">
-              {description}
-            </p>
-          </header>
+          <p class="mb-16 text-center text-on-surface-variant">{description}</p>
+        </header>
 
-          <ol
-            data-slot="about-subsection-items"
-            class="flex list-none flex-col gap-16 [counter-reset:about-item-counter] md:flex-row md:gap-6"
-          >
-            {items.map(({ image, title, description }) => (
-              <li
-                data-slot="about-subsection-item"
-                class="group flex flex-col items-center gap-5 [counter-increment:about-item-counter] xs:max-md:flex-row xs:max-md:gap-8"
+        <ol
+          data-slot="about-subsection-items"
+          class="flex list-none flex-col gap-16 [counter-reset:about-item-counter] md:flex-row md:gap-6"
+        >
+          {items.map(({ image, title, description }) => (
+            <li
+              data-slot="about-subsection-item"
+              class="group flex flex-col items-center gap-5 [counter-increment:about-item-counter] xs:max-md:flex-row xs:max-md:gap-8"
+            >
+              <div data-slot="about-subsection-item-image">
+                <Image
+                  src={image}
+                  alt=""
+                  class="aspect-square w-full max-w-48 rounded-full object-cover shadow-[-0.75rem_-0.75rem] group-nth-1:shadow-about-image-1 group-nth-2:shadow-about-image-2 group-nth-3:shadow-about-image-3"
+                />
+              </div>
+
+              <div
+                data-slot="about-subsection-item-text"
+                class="flex flex-1 flex-col gap-2"
               >
-                <div data-slot="about-subsection-item-image">
-                  <Image
-                    src={image}
-                    alt=""
-                    class="aspect-square w-full max-w-48 rounded-full object-cover shadow-[-0.75rem_-0.75rem] group-nth-1:shadow-about-image-1 group-nth-2:shadow-about-image-2 group-nth-3:shadow-about-image-3"
-                  />
-                </div>
+                <div class="ms-[0.25em] block text-center font-[Georgia,serif] text-xs font-bold tracking-[0.25em] text-on-surface-variant before:content-[counter(about-item-counter,decimal-leading-zero)]" />
 
-                <div
-                  data-slot="about-subsection-item-text"
-                  class="flex flex-1 flex-col gap-2"
-                >
-                  <div class="ms-[0.25em] block text-center font-[Georgia,serif] text-xs font-bold tracking-[0.25em] text-on-surface-variant before:content-[counter(about-item-counter,decimal-leading-zero)]" />
+                <h4 class="text-center text-xl font-bold">{title}</h4>
 
-                  <h4 class="text-center text-xl font-bold">{title}</h4>
-
-                  <p class="text-on-surface-variant">{description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))
-    }
+                <p class="text-on-surface-variant">{description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
   </Container>
 </section>
 
