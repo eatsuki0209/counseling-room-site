@@ -30,6 +30,7 @@
     "@types/node": "^26.6.12",
     "prettier": "3.10.2",
     "prettier-plugin-astro": "^1.1.2",
-    "prettier-plugin-tailwindcss": "0.8.1"
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0"
   }
 }
