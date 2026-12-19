@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 
 import Container from "@/components/common/Container.astro";
+import TextEmphasis from "@/components/common/TextEmphasis.astro";
 import Title from "@/components/common/Title.astro";
 
 import section2Image2 from "@/assets/images/サービスの計画づくり.jpg";
@@ -89,7 +90,9 @@ const subsections: Subsection[] = [
           data-slot="about-subtitle"
           class="bg-linear-to-t from-surface-orange from-[0.4em] to-transparent to-[0.4em] bg-no-repeat py-[0.15em]"
         >
-          サービスの利用を考えている方の相談窓口です。
+          <TextEmphasis>札</TextEmphasis>
+          <TextEmphasis>幌</TextEmphasis>
+          近郊でサービスのご利用を検討されている方のための相談窓口です。
         </span>
       </p>
     </header>
