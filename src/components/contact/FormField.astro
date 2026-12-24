@@ -18,8 +18,10 @@ const isCheckbox = type === "checkbox";
   <label
     for={id}
     class={cn(
-      "flex gap-1",
-      isCheckbox ? "flex-row-reverse items-center justify-end" : "flex-col",
+      "flex",
+      isCheckbox
+        ? "flex-row-reverse items-center justify-end gap-2"
+        : "flex-col gap-1",
     )}
   >
     <div data-slot="form-field-label" class="flex gap-1">
