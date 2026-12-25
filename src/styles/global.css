@@ -35,7 +35,7 @@
 
 @theme inline {
   --font-sans: "Local Noto Sans JP", var(--font-noto-sans-jp), sans-serif;
-  --font-iroha-mochi: var(--font-iroha-mochi);
+  --font-kiwi-maru: var(--font-kiwi-maru);
 }
 
 @theme {

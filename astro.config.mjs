@@ -13,25 +13,14 @@ export default defineConfig({
   },
   fonts: [
     {
-      provider: fontProviders.local(),
-      name: "iroha-mochi",
-      cssVariable: "--font-iroha-mochi",
-      fallbacks: ["sans-serif"],
-      options: {
-        variants: [
-          {
-            src: ["./src/assets/fonts/iroha-mochi.otf"],
-            weight: "normal",
-            style: "normal",
-            display: "block",
-          },
-        ],
-      },
-    },
-    {
       provider: fontProviders.google(),
       name: "Noto Sans JP",
       cssVariable: "--font-noto-sans-jp",
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Kiwi Maru",
+      cssVariable: "--font-kiwi-maru",
     },
   ],
 });
