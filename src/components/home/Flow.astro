@@ -13,14 +13,14 @@ const items = [
 ];
 ---
 
-<section data-slot="flow" class="bg-surface-gray pt-30 pb-40">
+<section data-slot="flow" class="bg-surface-gray pt-32 pb-40">
   <Container>
     <Title>ご利用の流れ</Title>
 
     <ol
       data-slot="flow-items"
       class={cn(
-        "mx-auto mt-8 grid w-fit gap-(--gap) text-[1.5rem] [counter-reset:flow-counter] md:text-[2rem]",
+        "mx-auto mt-8 grid w-fit gap-(--gap) text-2xl/relaxed [counter-reset:flow-counter] md:text-3xl/relaxed",
         "[--gap:2em] [--number-size:2em]",
       )}
     >

@@ -20,9 +20,9 @@ const optimizedBg = await getImage({ src: bgImage, format: "webp" });
   <Container>
     <div
       class={cn(
-        "grid place-items-center justify-center gap-y-8 py-12 pb-24",
+        "grid place-items-center justify-center gap-y-20 py-28 pb-32",
         "bg-(image:--bg-image) bg-size-[50%] bg-bottom-left bg-no-repeat", // bg-*
-        "md:grid-cols-[auto_auto] md:grid-rows-[auto_1fr] md:place-items-start md:justify-between md:gap-x-12 md:gap-y-8",
+        "md:grid-cols-[auto_auto] md:grid-rows-[auto_1fr] md:place-items-start md:justify-between md:gap-x-8 md:gap-y-8",
         "md:bg-size-[40%] md:bg-position-[20%_bottom]", // md:bg-*
       )}
     >
@@ -35,12 +35,20 @@ const optimizedBg = await getImage({ src: bgImage, format: "webp" });
         <Image src={heroImage} alt="落ち込む男性" />
       </div>
 
-      <p class="text-center leading-loose md:text-start [&>span]:block">
+      <p class="flex flex-col items-center gap-4 text-center md:items-start md:gap-1 md:text-start">
         <span>相談室かくかくしかじかは、</span>
-        <q class="block [quotes:'『'_'』'] [&>span]:inline-block">
-          <span>どの福祉サービスを</span>
-          <span>使えばよいか分からない</span>
+
+        <q class="[quotes:none] max-md:relative max-md:px-10 max-md:py-3">
+          <span class="max-md:absolute max-md:top-0 max-md:left-0 max-md:text-2xl">
+            『
+          </span>
+          <span class="max-md:block">どの福祉サービスを</span>
+          <span class="max-md:block">使えばよいか分からない</span>
+          <span class="max-md:absolute max-md:right-0 max-md:bottom-0 max-md:text-2xl">
+            』
+          </span>
         </q>
+
         <span>そんなあなたをサポートしています。</span>
       </p>
     </div>

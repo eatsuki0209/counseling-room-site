@@ -78,14 +78,14 @@ const subsections: Subsection[] = [
 ];
 ---
 
-<section data-slot="about" class="py-16">
+<section data-slot="about" class="py-40">
   <Container>
-    <header data-slot="about-header" class="mb-6 flex flex-col items-center">
-      <Title class="mb-0">相談室とは？</Title>
+    <header data-slot="about-header" class="flex flex-col items-center">
+      <Title class="mb-4">相談室とは？</Title>
 
-      <div class="m-4 h-1 w-20 bg-accent"></div>
+      <div class="mb-16 h-1 w-20 bg-accent"></div>
 
-      <p class="text-center text-xl/10 font-bold">
+      <p class="text-center text-xl/loose font-bold">
         <span
           data-slot="about-subtitle"
           class="bg-linear-to-t from-surface-orange from-[0.375rem] to-transparent to-[0.375rem] bg-no-repeat pb-1.5"
@@ -97,25 +97,27 @@ const subsections: Subsection[] = [
       </p>
     </header>
 
-    <p class="mb-8 text-center font-bold">
+    <p class="mt-16 text-center">
       障害福祉サービスを初めて調べる方も、今の利用方法を見直したい方も、ご本人の希望を大切にしながら一緒に状況を整理します。まずはお気兼ねなくご相談ください。
     </p>
   </Container>
 
-  <Container width="lg">
+  <Container width="lg" class="py-20">
     <hr class="h-px border-0 bg-outline-variant" />
+  </Container>
 
+  <Container width="lg" class="flex flex-col gap-40">
     {subsections.map(({ title, description, items }) => (
-      <section data-slot="about-subsection" class="py-12">
+      <section data-slot="about-subsection">
         <header data-slot="about-subsection-header">
-          <h3 class="mb-4 text-center text-[1.75rem] font-bold">{title}</h3>
+          <h3 class="mb-5 text-center text-3xl/relaxed">{title}</h3>
 
-          <p class="mb-16 text-center text-on-surface-variant">{description}</p>
+          <p class="mb-20 text-center text-on-surface-variant">{description}</p>
         </header>
 
         <ol
           data-slot="about-subsection-items"
-          class="flex list-none flex-col gap-16 [counter-reset:about-item-counter] md:flex-row md:gap-6"
+          class="flex list-none flex-col gap-20 [counter-reset:about-item-counter] md:flex-row md:gap-6"
         >
           {items.map(({ image, title, description }) => (
             <li
@@ -132,11 +134,11 @@ const subsections: Subsection[] = [
 
               <div
                 data-slot="about-subsection-item-text"
-                class="flex flex-1 flex-col gap-2"
+                class="flex flex-1 flex-col gap-4"
               >
                 <div class="ms-[0.25em] block text-center font-[Georgia,serif] text-xs font-bold tracking-[0.25em] text-on-surface-variant before:content-[counter(about-item-counter,decimal-leading-zero)]" />
 
-                <h4 class="text-center text-xl font-bold">{title}</h4>
+                <h4 class="text-center text-xl/relaxed font-bold">{title}</h4>
 
                 <p class="text-on-surface-variant">{description}</p>
               </div>
@@ -169,6 +171,8 @@ const subsections: Subsection[] = [
 
   gsap.to(subtitle, {
     backgroundSize: "100% 100%",
+    duration: 1.5,
+    ease: "power2.out",
     scrollTrigger: {
       trigger: subtitle,
       start: "top 70%",
